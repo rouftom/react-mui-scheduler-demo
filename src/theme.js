@@ -1,8 +1,8 @@
 import { createTheme } from '@mui/material/styles'
 
 /**
- * Thème de la démo : clair et sombre partagent la même forme, seuls les
- * contrastes changent. `dense` est posé globalement pour les contrôles.
+ * Demo theme: light and dark share the same shape, only contrast changes.
+ * `dense` is set globally for controls.
  */
 export function buildTheme(mode) {
   return createTheme({
