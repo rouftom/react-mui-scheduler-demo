@@ -43,23 +43,23 @@ import Scheduler, { EventEditorDialog } from 'react-mui-scheduler'
 
 import { buildTheme } from './theme'
 
-/* Libellés des sélecteurs : la valeur transmise à la lib reste inchangée. */
+/* Selector labels: the value passed to the library stays unchanged. */
 const viewOptions = [
-  { value: 'day', label: 'Jour' },
-  { value: 'week', label: 'Semaine' },
-  { value: 'month', label: 'Mois' },
-  { value: 'timeline', label: 'Chronologie' }
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'timeline', label: 'Timeline' }
 ]
 
 const weekStartOptions = [
-  { value: 'mon', label: 'Lundi' },
-  { value: 'sun', label: 'Dimanche' }
+  { value: 'mon', label: 'Monday' },
+  { value: 'sun', label: 'Sunday' }
 ]
 
 const transitionOptions = [
   { value: 'zoom', label: 'Zoom' },
-  { value: 'fade', label: 'Fondu' },
-  { value: 'slide', label: 'Glissement' }
+  { value: 'fade', label: 'Fade' },
+  { value: 'slide', label: 'Slide' }
 ]
 
 const localeOptions = [
@@ -73,8 +73,8 @@ const localeOptions = [
   { value: 'zh', label: '中文' }
 ]
 
-/* Exemples calés sur le mois courant : ils restent visibles quelle que soit
-   la date d'ouverture de la démo. */
+/* Example events are aligned on the current month: they stay visible no matter
+   when the demo is opened. */
 const today = new Date()
 const exampleDate = (offsetDays = 0) =>
   format(
@@ -103,7 +103,7 @@ const people = {
 const defaultEvents = [
   {
     id: 'event-1',
-    label: 'Consultation',
+    label: 'Medical consultation',
     groupLabel: 'Dr Shaun Murphy',
     user: 'Dr Shaun Murphy',
     color: '#f28f6a',
@@ -112,12 +112,12 @@ const defaultEvents = [
     date: exampleDate(),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer',
-    description: 'Suivi post-opératoire et renouvellement d’ordonnance.',
+    description: 'Post-operative follow-up and prescription renewal.',
     attendees: [people.murphy, people.mayer]
   },
   {
     id: 'event-2',
-    label: 'Visite à domicile',
+    label: 'Home visit',
     groupLabel: 'Dr Claire Brown',
     user: 'Dr Claire Brown',
     color: '#099ce5',
@@ -126,12 +126,12 @@ const defaultEvents = [
     date: exampleDate(1),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer',
-    description: 'Tournée de trois patients, matériel de prélèvement.',
+    description: 'Three-patient round, sampling equipment.',
     attendees: [people.brown, people.diallo, people.lee]
   },
   {
     id: 'event-3',
-    label: 'Réunion d’équipe',
+    label: 'Team meeting',
     groupLabel: 'Dr Menlendez Hary',
     user: 'Dr Menlendez Hary',
     color: '#263686',
@@ -140,12 +140,12 @@ const defaultEvents = [
     date: exampleDate(3),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer',
-    description: 'Planning, gardes et incidents de la semaine.',
+    description: 'Weekly planning, on-call shifts and incident review.',
     attendees: [people.hary, people.mayer, people.brown, people.diallo]
   },
   {
     id: 'event-4',
-    label: 'Consultation prénatale',
+    label: 'Prenatal consultation',
     groupLabel: 'Dr Shaun Murphy',
     user: 'Dr Shaun Murphy',
     color: '#f28f6a',
@@ -154,7 +154,7 @@ const defaultEvents = [
     date: exampleDate(13),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer',
-    description: 'Troisième trimestre : monitorage et échographie.',
+    description: 'Third trimester: monitoring and ultrasound.',
     attendees: [people.murphy, people.lee]
   }
 ]
@@ -170,8 +170,8 @@ const initials = name =>
     .toUpperCase()
 
 /**
- * Les événements de la démo viennent de la vue mois (`Date`) ou du modèle v2
- * (`yyyy-MM-dd`) : on normalise avant d'afficher ou d'ouvrir l'éditeur.
+ * Demo events come from the month view (`Date`) or the v2 model
+ * (`yyyy-MM-dd`): normalize before displaying or opening the editor.
  */
 const parseTaskDate = value => {
   if (value instanceof Date && !Number.isNaN(value.getTime())) return value
@@ -192,7 +192,7 @@ const formatTaskDate = (value, locale) =>
     month: 'long'
   })
 
-/** Date de début, heures, puis date de fin quand la tâche s'étale. */
+/** Start date, times, then end date when the task spans multiple days. */
 const formatTaskRange = (task, locale) => {
   if (!task) return ''
 
@@ -212,7 +212,7 @@ const formatTaskRange = (task, locale) => {
 
 export default function App() {
   const [mode, setMode] = useState('light')
-  const [locale, setLocale] = useState('fr')
+  const [locale, setLocale] = useState('en')
   const [legacyStyle, setLegacyStyle] = useState(false)
   const [viewMode, setViewMode] = useState('month')
   const [weekStart, setWeekStart] = useState('mon')
@@ -225,12 +225,12 @@ export default function App() {
   const [events, setEvents] = useState(defaultEvents)
   const [selectedId, setSelectedId] = useState(null)
   const [dialogId, setDialogId] = useState(null)
-  // `null` = fermé ; `{ task }` = édition ; `{ task: null, defaultDate }` = création.
+  // `null` = closed; `{ task }` = editing; `{ task: null, defaultDate }` = creating.
   const [editor, setEditor] = useState(null)
   const [leftOpen, setLeftOpen] = useState(true)
   const [rightOpen, setRightOpen] = useState(true)
   const [menu, setMenu] = useState(null)
-  const [log, setLog] = useState(['Clique une tâche pour ouvrir son menu.'])
+  const [log, setLog] = useState(['Click a task to open its menu.'])
   const pointer = useRef({ x: 0, y: 0 })
 
   const theme = useMemo(() => buildTheme(mode), [mode])
@@ -248,7 +248,7 @@ export default function App() {
     setEvents(current =>
       current.map(event => (event.id === item?.id ? item : event))
     )
-    pushLog(`« ${item?.label} » mis à jour`)
+    pushLog(`"${item?.label}" updated`)
   }
 
   const openMenu = (task, event) => {
@@ -267,7 +267,7 @@ export default function App() {
     setSelectedId(null)
     setMenu(null)
     setDialogId(null)
-    pushLog(`« ${task.label} » supprimé`)
+    pushLog(`"${task.label}" deleted`)
   }
 
   const duplicateTask = task => {
@@ -288,14 +288,14 @@ export default function App() {
     setSelectedId(copy.id)
     setMenu(null)
     setDialogId(null)
-    pushLog(`« ${task.label} » dupliqué`)
+    pushLog(`"${task.label}" duplicated`)
   }
 
   const submitEditor = draft => {
     if (!editor) return
 
-    // L'éditeur remonte aussi `start`/`end` parsés ; le modèle v2 garde
-    // `date`, `startHour` et `endHour`.
+    // The editor also returns parsed `start`/`end` values; the v2 model keeps
+    // `date`, `startHour` and `endHour`.
     const { start, end, ...patch } = draft
 
     if (editor.task) {
@@ -304,20 +304,20 @@ export default function App() {
           event.id === editor.task.id ? { ...event, ...patch } : event
         )
       )
-      pushLog(`« ${draft.label} » modifié`)
+      pushLog(`"${draft.label}" updated`)
     } else {
       const created = {
         ...patch,
         id: `task-${Date.now()}`,
         color: palette[events.length % palette.length],
         createdAt: new Date(),
-        createdBy: 'Démo',
+        createdBy: 'Demo',
         attendees: []
       }
 
       setEvents(current => [...current, created])
       setSelectedId(created.id)
-      pushLog(`« ${draft.label} » créé`)
+      pushLog(`"${draft.label}" created`)
     }
 
     setEditor(null)
@@ -342,7 +342,7 @@ export default function App() {
               react-mui-scheduler
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              MUI v9 · composants dense · clair/sombre
+              MUI v9 · dense components · light/dark
             </Typography>
 
             <Box sx={{ flexGrow: 1 }} />
@@ -353,10 +353,10 @@ export default function App() {
               startIcon={<EventNoteIcon fontSize="small" />}
               onClick={() => setEditor({ task: null, defaultDate: new Date() })}
             >
-              Nouvelle tâche
+              New task
             </Button>
             <Tooltip
-              title={mode === 'dark' ? 'Passer en clair' : 'Passer en sombre'}
+              title={mode === 'dark' ? 'Switch to light' : 'Switch to dark'}
             >
               <IconButton
                 size="small"
@@ -373,13 +373,13 @@ export default function App() {
               </IconButton>
             </Tooltip>
             <Tooltip
-              title={leftOpen ? 'Masquer les options' : 'Afficher les options'}
+              title={leftOpen ? 'Hide options' : 'Show options'}
             >
               <IconButton
                 size="small"
                 color="inherit"
                 aria-label={
-                  leftOpen ? 'Masquer les options' : 'Afficher les options'
+                  leftOpen ? 'Hide options' : 'Show options'
                 }
                 aria-pressed={leftOpen}
                 onClick={() => setLeftOpen(current => !current)}
@@ -392,13 +392,13 @@ export default function App() {
               </IconButton>
             </Tooltip>
             <Tooltip
-              title={rightOpen ? 'Masquer le détail' : 'Afficher le détail'}
+              title={rightOpen ? 'Hide details' : 'Show details'}
             >
               <IconButton
                 size="small"
                 color="inherit"
                 aria-label={
-                  rightOpen ? 'Masquer le détail' : 'Afficher le détail'
+                  rightOpen ? 'Hide details' : 'Show details'
                 }
                 aria-pressed={rightOpen}
                 onClick={() => setRightOpen(current => !current)}
@@ -431,14 +431,14 @@ export default function App() {
           >
             <Box sx={{ width: 240, height: '100%', overflowY: 'auto', p: 2 }}>
               <Typography variant="overline" color="text.secondary">
-                Affichage
+                Display
               </Typography>
               <Stack spacing={1.5} sx={{ mt: 1 }}>
                 <FormControl fullWidth size="small">
-                  <InputLabel id="mode-select">Vue</InputLabel>
+                  <InputLabel id="mode-select">View</InputLabel>
                   <Select
                     labelId="mode-select"
-                    label="Vue"
+                    label="View"
                     value={viewMode}
                     onChange={event => {
                       setViewMode(event.target.value)
@@ -455,11 +455,11 @@ export default function App() {
 
                 <FormControl fullWidth size="small">
                   <InputLabel id="week-start-select">
-                    Début de semaine
+                    Start of week
                   </InputLabel>
                   <Select
                     labelId="week-start-select"
-                    label="Début de semaine"
+                    label="Start of week"
                     value={weekStart}
                     onChange={event => {
                       setWeekStart(event.target.value)
@@ -494,10 +494,10 @@ export default function App() {
                 </FormControl>
 
                 <FormControl fullWidth size="small">
-                  <InputLabel id="locale-select">Langue</InputLabel>
+                  <InputLabel id="locale-select">Language</InputLabel>
                   <Select
                     labelId="locale-select"
-                    label="Langue"
+                    label="Language"
                     value={locale}
                     onChange={event => setLocale(event.target.value)}
                   >
@@ -580,7 +580,7 @@ export default function App() {
           >
             <Box sx={{ width: 340, height: '100%', overflowY: 'auto', p: 2 }}>
               <Typography variant="overline" color="text.secondary">
-                Tâche sélectionnée
+                Selected task
               </Typography>
 
               {selected ? (
@@ -612,7 +612,7 @@ export default function App() {
                     </Box>
                     <IconButton
                       size="small"
-                      aria-label="Actions de la tâche"
+                      aria-label="Task actions"
                       onClick={event => openMenu(selected, event)}
                     >
                       <MoreVertIcon fontSize="small" />
@@ -668,7 +668,7 @@ export default function App() {
                       </AvatarGroup>
                     ) : (
                       <Typography variant="caption" color="text.secondary">
-                        Aucun
+                        None
                       </Typography>
                     )}
                   </Stack>
@@ -680,7 +680,7 @@ export default function App() {
                       startIcon={<EditIcon fontSize="small" />}
                       onClick={() => setEditor({ task: selected })}
                     >
-                      Modifier
+                      Edit
                     </Button>
                     <Button
                       size="small"
@@ -689,7 +689,7 @@ export default function App() {
                       startIcon={<DeleteSweepIcon fontSize="small" />}
                       onClick={() => deleteTask(selected)}
                     >
-                      Supprimer
+                      Delete
                     </Button>
                   </Stack>
                 </Paper>
@@ -699,15 +699,15 @@ export default function App() {
                   color="text.secondary"
                   sx={{ mt: 1 }}
                 >
-                  Clique une tâche : son menu s’ouvre au pointeur et son détail
-                  s’affiche ici.
+                  Click a task: its menu opens at the pointer and its details
+                  appear here.
                 </Typography>
               )}
 
               <Divider sx={{ my: 2 }} />
 
               <Typography variant="overline" color="text.secondary">
-                Journal
+                Log
               </Typography>
               <Stack spacing={0.5} sx={{ mt: 1 }} aria-live="polite">
                 {log.map((entry, index) => (
@@ -745,7 +745,7 @@ export default function App() {
             <ListItemIcon>
               <EventNoteIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Voir le détail</ListItemText>
+            <ListItemText>View details</ListItemText>
           </MenuItem>
           <MenuItem
             onClick={() => {
@@ -758,13 +758,13 @@ export default function App() {
             <ListItemIcon>
               <EditIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Modifier</ListItemText>
+            <ListItemText>Edit</ListItemText>
           </MenuItem>
           <MenuItem onClick={() => duplicateTask(menu.task)}>
             <ListItemIcon>
               <EventNoteIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Dupliquer</ListItemText>
+            <ListItemText>Duplicate</ListItemText>
           </MenuItem>
           <Divider />
           <MenuItem
@@ -774,7 +774,7 @@ export default function App() {
             <ListItemIcon>
               <DeleteSweepIcon fontSize="small" color="error" />
             </ListItemIcon>
-            <ListItemText>Supprimer</ListItemText>
+            <ListItemText>Delete</ListItemText>
           </MenuItem>
         </Menu>
 
@@ -809,7 +809,7 @@ export default function App() {
                 </Typography>
               ) : null}
               <Typography variant="caption" color="text.secondary">
-                Groupe : {dialogTask?.groupLabel ?? 'Non assigné'}
+                Group: {dialogTask?.groupLabel ?? 'Unassigned'}
               </Typography>
               {dialogTask?.attendees?.length ? (
                 <AvatarGroup
@@ -844,7 +844,7 @@ export default function App() {
                 deleteTask(task)
               }}
             >
-              Supprimer
+              Delete
             </Button>
             <Button
               onClick={() => {
@@ -854,10 +854,10 @@ export default function App() {
                 setEditor({ task })
               }}
             >
-              Modifier
+              Edit
             </Button>
             <Button variant="contained" onClick={() => setDialogId(null)}>
-              Fermer
+              Close
             </Button>
           </DialogActions>
         </Dialog>

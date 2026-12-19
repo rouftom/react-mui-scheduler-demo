@@ -23,10 +23,11 @@ The demo is published to GitHub Pages from the `gh-pages` branch:
 npm run deploy
 ```
 
-The page lets you change the locale (`ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`,
-`zh`), the mode (day / week / month / timeline), the first day of the week,
-the transition, `legacyStyle` and the toolbar options. It also includes task
-creation, edition, duplication and deletion through the scheduler event editor.
+The page opens in English and lets you change the locale (`ar`, `de`, `en`,
+`es`, `fr`, `ja`, `ko`, `zh`), the mode (day / week / month / timeline), the
+first day of the week, the transition, `legacyStyle` and the toolbar options.
+It also includes task creation, edition, duplication and deletion through the
+scheduler event editor.
 The demo events are defined in `src/App.jsx`.
 
 ## Dependencies

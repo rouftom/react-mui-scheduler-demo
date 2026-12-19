@@ -5,8 +5,8 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import './index.css'
 
-// Le thème (clair/sombre) est fourni par `App` : le mode se change à chaud
-// depuis l'en-tête, sans recharger la page.
+// The theme (light/dark) is provided by `App`: the mode changes live from the
+// header without reloading the page.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
