@@ -21,7 +21,7 @@
     "date-fns": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-mui-scheduler": "^3.3.0"
+    "react-mui-scheduler": "^3.4.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
