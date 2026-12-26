@@ -70,6 +70,7 @@ const localeOptions = [
   { value: 'fr', label: 'Français' },
   { value: 'ja', label: '日本語' },
   { value: 'ko', label: '한국어' },
+  { value: 'pt', label: 'Português (BR)' },
   { value: 'zh', label: '中文' }
 ]
 
