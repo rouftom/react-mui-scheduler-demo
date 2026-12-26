@@ -117,6 +117,20 @@ const defaultEvents = [
     attendees: [people.murphy, people.mayer]
   },
   {
+    id: 'event-5',
+    label: 'Wound dressing',
+    groupLabel: 'Dr Claire Brown',
+    user: 'Dr Claire Brown',
+    color: '#7c3aed',
+    startHour: '04:30 AM',
+    endHour: '05:30 AM',
+    date: exampleDate(),
+    createdAt: new Date(),
+    createdBy: 'Kristina Mayer',
+    description: 'Overlaps the consultation: both boxes share the column.',
+    attendees: [people.brown]
+  },
+  {
     id: 'event-2',
     label: 'Home visit',
     groupLabel: 'Dr Claire Brown',
