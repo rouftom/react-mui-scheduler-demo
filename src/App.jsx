@@ -558,9 +558,21 @@ export default function App() {
                 openMenu(task, event)
               }}
               onCellClick={(event, row, day) => {
-                if (day?.data?.length === 0 && day?.date) {
+                // Une cellule reste cliquable quand elle contient deja des
+                // taches : le clic sur une tache ne remonte plus ici.
+                if (day?.date) {
                   setEditor({ task: null, defaultDate: day.date })
                 }
+              }}
+              onModeChange={(nextMode, previousMode) => {
+                pushLog(`View ${previousMode} -> ${nextMode}`)
+              }}
+              onDateChange={(date, previousDate) => {
+                pushLog(
+                  `Date ${previousDate.toISOString().slice(0, 10)} -> ${date
+                    .toISOString()
+                    .slice(0, 10)}`
+                )
               }}
             />
           </Box>
