@@ -2,7 +2,7 @@
 
 Playground for the Material UI scheduler (MUI v9 + React 19) under Vite.
 
-Live demo: <https://rouftom.github.io/react-mui-scheduler-demo/>
+Live demo: <https://react-mui-scheduler-demo.muller-roufaou.workers.dev/>
 
 ## Setup
 
@@ -10,17 +10,20 @@ Requires Node.js `^20.19.0 || >=22.12.0`.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000/react-mui-scheduler-demo/
+npm run dev        # http://localhost:3000/
 npm run build      # production build into dist/
 npm run preview    # preview the production build
 ```
 
 ## Deployment
 
-The demo is published to GitHub Pages from the `gh-pages` branch:
+The demo runs as a Cloudflare Worker that serves `dist/` as static assets
+(`wrangler.jsonc`). Pushes to `main` deploy it through the Cloudflare Git
+integration:
 
 ```bash
-npm run deploy
+npm run build
+npx wrangler deploy
 ```
 
 The page opens in English and lets you change the locale (`ar`, `de`, `en`,
