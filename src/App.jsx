@@ -48,7 +48,8 @@ const viewOptions = [
   { value: 'day', label: 'Day' },
   { value: 'week', label: 'Week' },
   { value: 'month', label: 'Month' },
-  { value: 'timeline', label: 'Timeline' }
+  { value: 'timeline', label: 'Timeline' },
+  { value: 'agenda', label: 'Agenda' }
 ]
 
 const weekStartOptions = [
@@ -240,7 +241,8 @@ export default function App() {
   const [events, setEvents] = useState(defaultEvents)
   const [selectedId, setSelectedId] = useState(null)
   const [dialogId, setDialogId] = useState(null)
-  // `null` = closed; `{ task }` = editing; `{ task: null, defaultDate }` = creating.
+  // `null` = closed; `{ task }` = editing; `{ task: null, defaultDate }` or
+  // `{ task: null, range }` = creating.
   const [editor, setEditor] = useState(null)
   const [leftOpen, setLeftOpen] = useState(true)
   const [rightOpen, setRightOpen] = useState(true)
@@ -578,6 +580,31 @@ export default function App() {
                   setEditor({ task: null, defaultDate: day.date })
                 }
               }}
+              onSlotClick={(start, end) =>
+                setEditor({ task: null, range: { start, end } })
+              }
+              onRangeSelect={(start, end) => {
+                setEditor({ task: null, range: { start, end } })
+                pushLog(
+                  `Range ${start.toISOString().slice(0, 16)} -> ${end
+                    .toISOString()
+                    .slice(0, 16)}`
+                )
+              }}
+              onDayClick={date =>
+                pushLog(`Selected day ${date.toISOString().slice(0, 10)}`)
+              }
+              onShowMore={(date, hidden) =>
+                pushLog(
+                  `${hidden.length} more event(s) on ${date
+                    .toISOString()
+                    .slice(0, 10)}`
+                )
+              }
+              onTaskDelete={deleteTask}
+              onTaskDoubleClick={(event, task) => {
+                if (task) setEditor({ task })
+              }}
               onModeChange={(nextMode, previousMode) => {
                 pushLog(`View ${previousMode} -> ${nextMode}`)
               }}
@@ -893,6 +920,7 @@ export default function App() {
           open={Boolean(editor)}
           event={editor?.task ?? null}
           defaultDate={editor?.defaultDate}
+          defaultRange={editor?.range ?? null}
           locale={locale}
           onClose={() => setEditor(null)}
           onSubmit={submitEditor}
